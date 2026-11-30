@@ -248,3 +248,21 @@ The tests exercise request parsing, image assets, probability outputs, checkpoin
 ## 📄 License
 
 [MIT](LICENSE). Model weights and runtime dependencies retain their respective licenses.
+
+## 📚 Citation
+
+If you use LightDecision-1 in your work, please cite:
+
+```bibtex
+@misc{lightdecision1team2026lightdecision1,
+  title = {LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model},
+  author = {{LightDecision-1 Team} and Junhao Shen and Mingqi Gao and Zishan Xu
+            and Enjun Du and Zirong Chen and Xinye Li and Jinyang Huang
+            and Zhanqiu Zhang and Yiwen Guo and Hong Cheng},
+  year = {2026},
+  eprint = {2611.37375},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2611.37375}
+}
+```

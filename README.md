@@ -28,7 +28,7 @@
   <img src="assets/highlights.svg" width="100%" alt="Open vocabulary, dynamic candidate sets: describe options in natural language and add candidates within memory limits. Reuse computation for the same state: share cached attention and recurrent states across option branches. Reorder the options, preserve the judgments: shared set blocks keep probabilities aligned with their options. Understand relationships between options: bidirectional attention lets candidates influence one another's relative scores." />
 </p>
 
-## 📊 Results
+## 📊 Highlighted Results
 
 <p align="center">
   <img src="assets/figures/benchmarks.png" width="100%" alt="Multimodal decision benchmarks. LightDecision-1 4B and 27B are compared with Jev 1.14, Clef-Omni, Perplexity Decider-V1, Intern-Decision, and GPT-6 Luna Decisions on GameWorld, EmbodiedBench-ALFRED, EmbodiedBench-Habitat, and InfographicVQA." />

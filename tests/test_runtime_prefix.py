@@ -159,6 +159,38 @@ class RuntimePrefixTests(unittest.TestCase):
             engine.predict(self.body)
         self.assertEqual(self.model.adapter.calls, [])
 
+    def test_independent_request_batch_matches_single_requests_in_one_model_call(self):
+        engine = self.engine("expanded", microbatch=3)
+        second = {**self.body, "state": "The parcel has arrived but is damaged.", "questions": {
+            "route": {"type": "choice", "instructions": "Select a team.",
+                      "criteria": {"billing": "Money", "support": "Damaged goods"}}}}
+        bodies = [self.body, second]
+        expected = [engine.predict(body) for body in bodies]
+        with patch.object(self.model, "forward", wraps=self.model.forward) as forward:
+            actual = engine.predict_batch(bodies)
+        self.assertEqual(forward.call_count, 1)
+        self.assertEqual(actual["runtime"]["execution"], "batched_text")
+        self.assertEqual(actual["usage"]["input_tokens"], sum(r["usage"]["input_tokens"] for r in expected))
+        for batched, single in zip(actual["results"], expected):
+            self.assert_answers_close(batched["answers"], single["answers"])
+            self.assertEqual(batched["usage"]["input_tokens"], single["usage"]["input_tokens"])
+
+    def test_invalid_later_batch_item_never_starts_model_execution(self):
+        engine = self.engine()
+        from lightdecision.api.typesafe import InvalidDecisionRequest
+        with patch.object(self.model, "forward", wraps=self.model.forward) as forward, \
+                patch.object(self.model.adapter, "prefill", wraps=self.model.adapter.prefill) as prefill:
+            for invalid in (None, {**self.body, "model": "wrong"}, {**self.body, "questions": {}}):
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(InvalidDecisionRequest, r"requests\[1\]"):
+                    engine.predict_batch([self.body, invalid])
+            engine.max_request_tokens = engine._prepare_request(self.body)[3] + 10
+            with self.assertRaisesRegex(InvalidDecisionRequest, r"requests\[1\].*exceeds"):
+                engine.predict_batch([self.body, {**self.body, "state": "long state " * 1000}])
+            with self.assertRaises(InvalidDecisionRequest):
+                engine.predict_batch([])
+            forward.assert_not_called()
+            prefill.assert_not_called()
+
     def test_option_cardinality_and_no_gradients(self):
         for count in (1, 255, 256, 512, 1024):
             body = {"model": "lightdecision-1", "state": "", "questions": {"q": {"type": "choice", "instructions": "",
@@ -192,6 +224,14 @@ class RuntimePrefixTests(unittest.TestCase):
         self.assertAlmostEqual(sum(answer["probabilities"].values()), 1, places=6)
         self.assertEqual(self.model.adapter.last_media["pixel_values"].item(), 123)
         self.assertEqual(sum(kind == "prefill" for kind, _ in self.model.adapter.calls), 1)
+        engine = self.engine(microbatch=32)
+        image_body = {**body, "questions": {"q": {**body["questions"]["q"], "criteria": {"yes": None, "no": None}}}}
+        batches = [self.body, image_body]
+        expected = [engine.predict(item) for item in batches]
+        actual = engine.predict_batch(batches)
+        self.assertEqual(actual["runtime"]["execution"], "sequential_multimodal")
+        for batched, single in zip(actual["results"], expected):
+            self.assert_answers_close(batched["answers"], single["answers"])
         for image in ("data:image/png;base64,not-valid", "/nonexistent/image.png"):
             with self.subTest(image=image), self.assertRaisesRegex(ValueError, "cannot read images"):
                 self.engine().predict({**body, "images": [image]})

@@ -130,6 +130,41 @@ print(result["answers"]["action"]["choice"])
 print(result["answers"]["action"]["probabilities"])
 ```
 
+### Batch inference
+
+Use `predict_decisions()` for independent decisions with their own states and candidate sets. It accepts a list of `Decision` records and returns one probability list per decision, preserving decision and option order.
+
+```python
+from lightdecision.models.decision.schema import Decision, Option
+
+# Reuse the engine loaded above.
+decisions = [
+    Decision(
+        id="robot",
+        state="A robot holds an empty mug next to a sink.",
+        question="Choose the next action to fill the mug.",
+        options=(Option("tap", "Place the mug under the tap"),
+                 Option("drawer", "Open a drawer")),
+    ),
+    Decision(
+        id="support",
+        state="A customer was charged twice for one order.",
+        question="Choose the next customer-support action.",
+        options=(Option("investigate", "Investigate the duplicate charge"),
+                 Option("shipping", "Send a shipping update"),
+                 Option("close", "Close the ticket")),
+    ),
+]
+
+probabilities = engine.predict_decisions(decisions)
+for decision, scores in zip(decisions, probabilities):
+    print(decision.id, dict(zip((option.id for option in decision.options), scores)))
+```
+
+Text decisions are collated for batched model execution. Choose batches with similar input lengths and candidate counts to limit padding and memory use; `branch_microbatch_size` bounds the candidate branches processed together. For image decisions, pass an aligned list such as `images=[["scene-a.jpg"], ["scene-b.jpg"]]`. That path processes decisions individually and shares each decision's image prefix across its options.
+
+For the JSON request format, use `engine.predict_batch([request_a, request_b])` or the [HTTP batch endpoint](#batch-requests). A single `predict()` call can also answer multiple `questions` sharing one `state`.
+
 ### Image inputs
 
 ```bash
@@ -217,17 +252,35 @@ curl http://127.0.0.1:8080/v1/systemone \
 
 `GET /health` reports readiness; `GET /v1/models` lists the model identifier and service alias. `POST /v1/systemone` returns `model`, `answers`, and `usage`. Answers are keyed by question ID. `usage.output_tokens` is zero because the runtime computes candidate probabilities directly. The Python interface includes execution metadata; HTTP includes it only with `--include-runtime-metrics`.
 
-Set `LIGHTDECISION_API_KEY` to require bearer authentication for `/v1/models` and `/v1/systemone`. If it is unset, the service runs without authentication. `/health` remains a readiness endpoint. The default bind address is `127.0.0.1`; choose `--host 0.0.0.0` when deploying behind your network gateway.
+Set `LIGHTDECISION_API_KEY` to require bearer authentication for `/v1/models`, `/v1/systemone`, and `/v1/systemone/batch`. If it is unset, the service runs without authentication. `/health` remains a readiness endpoint. The default bind address is `127.0.0.1`; choose `--host 0.0.0.0` when deploying behind your network gateway.
 
 Each process loads one model on the selected GPU and serializes inference requests through that instance. Increasing web-worker count duplicates model memory. Use separate ports and `--device` values for multiple model instances.
 
 Invalid model IDs, malformed questions, unused assets, or exceeded token budgets return validation errors.
+
+### Batch requests
+
+`POST /v1/systemone/batch` accepts `{"requests": [request_a, request_b]}`. Each item uses the [request format](#request-format), including its own `model`, `state`, and `questions`. See [examples/batch.json](examples/batch.json) for a complete two-request batch.
+
+```bash
+curl http://127.0.0.1:8080/v1/systemone/batch \
+  -H "Authorization: Bearer $LIGHTDECISION_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data-binary @examples/batch.json
+```
+
+The response contains `model`, an ordered `results` array, and aggregate `usage`. Each result contains the usual `model`, `answers`, and `usage`; question IDs are scoped to their request and may repeat across items. `results[0]` corresponds to `requests[0]`.
+
+Pure-text batches use batched model execution across requests. Batches containing images follow the existing image inference path one request at a time, including support for embedded image assets in states, questions, or candidates. Send image data URLs or base64 assets in JSON. The batch endpoint accepts JSON; multipart uploads use `/v1/systemone`.
+
+The HTTP batch limit defaults to **8 requests** and is configurable with `--max-batch-size`. Token limits apply to each item. All items are parsed and checked before model execution; invalid or oversized batches return **422** without partial results. With `--include-runtime-metrics`, batch metadata reports `batched_text` or `sequential_multimodal`. Separate HTTP calls continue to execute serially through each engine instance.
 
 <a id="runtime-controls"></a>
 
 ## ⚙️ Runtime controls
 
 - `--branch-microbatch-size`: bounds the number of candidate branches executed together; default 8.
+- `--max-batch-size`: maximum independent requests per HTTP batch; default 8 (HTTP service only).
 - `--max-request-tokens`: bounds logical request tokens; default 65,536, also subject to the checkpoint's limits.
 - `--execution-mode`: `auto`, `shared_prefix`, or `expanded`.
 - `--include-runtime-metrics`: adds timing and execution counters to HTTP responses.

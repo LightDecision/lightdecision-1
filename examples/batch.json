@@ -1,0 +1,33 @@
+{
+  "requests": [
+    {
+      "model": "lightdecision-1",
+      "state": "A robot holds an empty mug next to a sink.",
+      "questions": {
+        "action": {
+          "type": "choice",
+          "instructions": "Choose the next action to fill the mug.",
+          "criteria": {
+            "Place the mug under the tap": null,
+            "Open a drawer": null
+          }
+        }
+      }
+    },
+    {
+      "model": "lightdecision-1",
+      "state": "A customer was charged twice for one order.",
+      "questions": {
+        "action": {
+          "type": "choice",
+          "instructions": "Choose the next customer-support action.",
+          "criteria": {
+            "Investigate the duplicate charge": null,
+            "Send a shipping update": null,
+            "Close the ticket": null
+          }
+        }
+      }
+    }
+  ]
+}

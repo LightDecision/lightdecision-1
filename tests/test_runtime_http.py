@@ -1,5 +1,7 @@
 """HTTP wire contract without downloading weights or allocating a GPU."""
 import importlib.util
+import json
+from pathlib import Path
 import unittest
 
 from lightdecision.api.typesafe import InvalidDecisionRequest, format_answer, parse_request
@@ -14,6 +16,7 @@ class FixtureEngine:
 
     def __init__(self):
         self.calls = []
+        self.batch_calls = []
 
     def predict(self, body):
         try:
@@ -29,6 +32,14 @@ class FixtureEngine:
         return {"model": self.model_id, "answers": answers,
                 "usage": {"input_tokens": 123, "output_tokens": 0, "executed_input_tokens": 234},
                 "runtime": {"execution": "shared_prefix"}}
+
+    def predict_batch(self, bodies):
+        self.batch_calls.append(bodies)
+        results = [self.predict(body) for body in bodies]
+        return {"model": self.model_id, "results": results,
+                "usage": {"input_tokens": sum(r["usage"]["input_tokens"] for r in results),
+                          "output_tokens": 0},
+                "runtime": {"execution": "batched_text", "batch_size": len(bodies)}}
 
 
 @unittest.skipUnless(HAS_HTTP, "requires the existing serving environment")
@@ -86,3 +97,48 @@ class RuntimeHTTPTests(unittest.TestCase):
             self.assertEqual(result.status_code, 200)
             self.assertIn("runtime", result.json())
             self.assertIn("executed_input_tokens", result.json()["usage"])
+
+    def test_batch_preserves_order_and_request_scoped_question_ids(self):
+        second = {**self.body, "state": "Another independent situation.", "questions": {
+            "route": {"type": "choice", "instructions": "Choose", "criteria": {"a": None, "b": None}}}}
+        bodies = [self.body, second]
+        response = self.client.post("/v1/systemone/batch", json={"requests": bodies}, headers=self.headers)
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        self.assertEqual(set(result), {"model", "results", "usage"})
+        self.assertEqual(self.engine.batch_calls, [bodies])
+        self.assertEqual(set(result["results"][0]["answers"]), set(self.body["questions"]))
+        self.assertEqual(set(result["results"][1]["answers"]["route"]["probabilities"]), {"a", "b"})
+        self.assertEqual(result["usage"], {"input_tokens": 246, "output_tokens": 0})
+        for item in result["results"]:
+            self.assertEqual(set(item), {"model", "answers", "usage"})
+            self.assertEqual(set(item["usage"]), {"input_tokens", "output_tokens"})
+
+    def test_batch_authentication_validation_and_size_limit(self):
+        endpoint = "/v1/systemone/batch"
+        for headers in ({}, {"Authorization": "Bearer wrong"}):
+            self.assertEqual(self.client.post(endpoint, json={"requests": [self.body]}, headers=headers).status_code, 401)
+        for body in ([], {}, {"requests": []}, {"requests": {}}, {"requests": [self.body] * 9}):
+            self.assertEqual(self.client.post(endpoint, json=body, headers=self.headers).status_code, 422)
+        self.assertEqual(self.client.post(endpoint, content="not-json", headers=self.headers).status_code, 422)
+        self.assertEqual(self.engine.batch_calls, [])
+        self.assertEqual(self.client.post(endpoint, json={"requests": [{**self.body, "model": "wrong"}]},
+                                         headers=self.headers).status_code, 422)
+        from fastapi.testclient import TestClient
+        self.engine.batch_calls.clear()
+        with TestClient(create_app(lambda: self.engine, max_batch_size=1)) as client:
+            self.assertEqual(client.post(endpoint, json={"requests": [self.body, self.body]}).status_code, 422)
+        self.assertEqual(self.engine.batch_calls, [])
+        with self.assertRaises(ValueError):
+            create_app(lambda: self.engine, max_batch_size=0)
+
+    def test_batch_example_and_opt_in_runtime_metadata(self):
+        from fastapi.testclient import TestClient
+        payload = json.loads((Path(__file__).resolve().parents[1] / "examples/batch.json").read_text())
+        with TestClient(create_app(lambda: self.engine, include_runtime_metrics=True)) as client:
+            response = client.post("/v1/systemone/batch", json=payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        self.assertEqual(result["runtime"]["batch_size"], 2)
+        self.assertEqual(len(result["results"]), 2)
+        self.assertIn("runtime", result["results"][0])

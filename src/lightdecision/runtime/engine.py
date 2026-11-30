@@ -51,8 +51,7 @@ class DecisionEngine:
         self.max_request_tokens = max_request_tokens
         self.lock = Lock()
 
-    @torch.inference_mode()
-    def predict(self, body):
+    def _prepare_request(self, body):
         try:
             questions = parse_request(body, model_ids={self.alias, self.model_id})
             has_assets = any(q.prefix_images or any(q.option_images) for q in questions)
@@ -84,6 +83,13 @@ class DecisionEngine:
             logical_tokens = sum(item.logical_token_count for item in serialized)
         if logical_tokens > self.max_request_tokens:
             raise InvalidDecisionRequest(f"request uses {logical_tokens} tokens, exceeds {self.max_request_tokens}; truncation is disabled")
+        return questions, serialized, prepared, logical_tokens
+
+    @torch.inference_mode()
+    def predict(self, body):
+        return self._predict_prepared(*self._prepare_request(body))
+
+    def _predict_prepared(self, questions, serialized, prepared, logical_tokens):
         answers = {}
         expanded_tokens = sum(len(branch.input_ids) for item in serialized for branch in item.branches)
         executed_tokens = 0
@@ -137,6 +143,41 @@ class DecisionEngine:
                             "state_prefills": (sum(len(x[0].branches) if x[2] is not None else 1 for x in prepared)
                                                if prepared is not None else 1 if execution == "shared_prefix" else 0),
                             "seconds": elapsed}}
+
+    @torch.inference_mode()
+    def predict_batch(self, bodies):
+        """Batch independent wire requests and preserve their order and question IDs."""
+        if not isinstance(bodies, list) or not bodies:
+            raise InvalidDecisionRequest("requests must be a nonempty array")
+        prepared = []
+        for index, body in enumerate(bodies):
+            try:
+                prepared.append(self._prepare_request(body))
+            except InvalidDecisionRequest as exc:
+                raise InvalidDecisionRequest(f"requests[{index}]: {exc}") from exc
+
+        start = time.perf_counter()
+        if any(media is not None for _, _, media, _ in prepared):
+            results = [self._predict_prepared(*item) for item in prepared]
+            execution = "sequential_multimodal"
+        else:
+            decisions = [q.decision for questions, _, _, _ in prepared for q in questions]
+            probabilities = self.predict_decisions(decisions)
+            results, offset = [], 0
+            for questions, _, _, logical_tokens in prepared:
+                answers = {
+                    q.decision.id: format_answer(q, probabilities[offset + index])
+                    for index, q in enumerate(questions)
+                }
+                results.append({"model": self.model_id, "answers": answers,
+                                "usage": {"input_tokens": logical_tokens, "output_tokens": 0}})
+                offset += len(questions)
+            execution = "batched_text"
+        return {"model": self.model_id, "results": results,
+                "usage": {"input_tokens": sum(r["usage"]["input_tokens"] for r in results),
+                          "output_tokens": 0},
+                "runtime": {"execution": execution, "batch_size": len(bodies),
+                            "seconds": time.perf_counter() - start}}
 
 
     @torch.inference_mode()

@@ -8,14 +8,13 @@
   <a href="https://lightdecision.github.io/"><img src="assets/project-page.svg" alt="Project Page" /></a>
   <a href="https://huggingface.co/shenjunhao/lightdecision-1-4b"><img src="assets/model-4b.svg" alt="Hugging Face · 4B Weights" /></a>
   <a href="https://huggingface.co/shenjunhao/lightdecision-1-27b"><img src="assets/model-27b.svg" alt="Hugging Face · 27B Weights" /></a>
-  <a href="https://huggingface.co/datasets/shenjunhao/OpenJevData-140k"><img src="assets/training-data.svg" alt="Hugging Face · Training Data" /></a>
-  <a href="#run-a-decision"><img src="assets/quick-start.svg" alt="Quick Start" /></a>
+  <a href="#quick-start"><img src="assets/quick-start.svg" alt="Quick Start" /></a>
 </p>
 
 <p align="center">
   <a href="#installation">Installation</a> ·
+  <a href="#quick-start">Quick Start</a> ·
   <a href="#request-format">Request format</a> ·
-  <a href="#image-inputs">Image inputs</a> ·
   <a href="#runtime-controls">Runtime controls</a>
 </p>
 
@@ -26,7 +25,7 @@
 ## ✨ Highlights
 
 <p align="center">
-  <img src="assets/highlights.svg" width="100%" alt="Open-vocabulary decisions accept candidate choices in natural language. Multimodal requests support text and images. The model returns a probability for each candidate and scores choices directly with zero generated tokens." />
+  <img src="assets/highlights.svg" width="100%" alt="Open vocabulary, dynamic candidate sets: describe options in natural language and add candidates within memory limits. Reuse computation for the same state: share cached attention and recurrent states across option branches. Reorder the options, preserve the judgments: shared set blocks keep probabilities aligned with their options. Understand relationships between options: bidirectional attention lets candidates influence one another's relative scores." />
 </p>
 
 ## 📊 Results
@@ -45,7 +44,7 @@ LightDecision-1 is evaluated on games, embodied tasks, and visual question answe
 
 The state, image, and query are encoded once and cached. Each candidate option continues from that shared prefix in parallel. A set-attention head then compares the options jointly and returns one probability per option.
 
-## 🎮 Games & Embodied Tasks
+## 🎮 Games & Embodied Task Examples
 
 Games and embodied tasks are driven by the same loop: observe, list candidate actions, and pick one. Each replay below plays automatically in a loop and shows the selected action at the top of the frame. Select a replay to open the full-quality video.
 
@@ -64,14 +63,9 @@ Games and embodied tasks are driven by the same loop: observe, list candidate ac
   </tr>
 </table>
 
-## 🤗 Model Zoo
+<a id="installation"></a>
 
-<p align="center">
-  <a href="https://huggingface.co/shenjunhao/lightdecision-1-4b"><img src="assets/model-card-4b.svg" width="49%" alt="LightDecision-1-4B model weights, 9.2 GB, on Hugging Face" /></a>
-  <a href="https://huggingface.co/shenjunhao/lightdecision-1-27b"><img src="assets/model-card-27b.svg" width="49%" alt="LightDecision-1-27B model weights, 52.3 GB, on Hugging Face" /></a>
-</p>
-
-## Installation
+## 🛠️ Installation
 
 Use Python 3.11 or later and a CUDA-enabled PyTorch installation with BF16 support. Install the appropriate PyTorch build for your CUDA environment first, then:
 
@@ -86,7 +80,24 @@ The released checkpoints require `bfloat16` backbone loading, FP32 head computat
 
 Both checkpoints have been checked with Python 3.12, PyTorch 2.11.0 (CUDA 12.9), Transformers 5.12.1, and `fla-core==0.5.2`, including text decisions, shared image inputs, candidate images, and HTTP requests.
 
-## Run a decision
+<a id="quick-start"></a>
+
+## 🚀 Quick Start
+
+### Checkpoint loading
+
+`--model /path/to/checkpoint` loads local files. The Python and HTTP interfaces load the complete checkpoint: vision-language backbone, decision head, tokenizer, processor, configuration, and temperature metadata. Configuration is resolved from the checkpoint manifest. Load the entire directory rather than its `backbone/` subdirectory.
+
+```bash
+lightdecision validate-artifact shenjunhao/lightdecision-1-4b
+lightdecision validate-artifact /path/to/checkpoint --verify-hashes
+```
+
+Full hash verification reads all weight files. `--revision <commit>`, `--cache-dir`, and `--local-files-only` are available for loading, serving, and checkpoint validation. An online Hub load resolves one immutable commit before downloading files.
+
+The default device is `cuda:0`. Select another GPU with `--device cuda:1` or `CUDA_VISIBLE_DEVICES`.
+
+### Run a decision
 
 ```bash
 lightdecision infer \
@@ -118,46 +129,7 @@ print(result["answers"]["action"]["choice"])
 print(result["answers"]["action"]["probabilities"])
 ```
 
-## Checkpoint loading
-
-`--model /path/to/checkpoint` loads local files. The Python and HTTP interfaces load the complete checkpoint: vision-language backbone, decision head, tokenizer, processor, configuration, and temperature metadata. Configuration is resolved from the checkpoint manifest. Load the entire directory rather than its `backbone/` subdirectory.
-
-```bash
-lightdecision validate-artifact shenjunhao/lightdecision-1-4b
-lightdecision validate-artifact /path/to/checkpoint --verify-hashes
-```
-
-Full hash verification reads all weight files. `--revision <commit>`, `--cache-dir`, and `--local-files-only` are available for loading, serving, and checkpoint validation. An online Hub load resolves one immutable commit before downloading files.
-
-The default device is `cuda:0`. Select another GPU with `--device cuda:1` or `CUDA_VISIBLE_DEVICES`.
-
-## Request format
-
-```json
-{
-  "model": "lightdecision-1",
-  "state": "The situation to assess.",
-  "questions": {
-    "task_id": {
-      "type": "choice",
-      "instructions": "Choose the best candidate.",
-      "criteria": {"Candidate A": "Description A", "Candidate B": null}
-    }
-  }
-}
-```
-
-`state`, `instructions`, and candidate descriptions accept strings or structured JSON. Question IDs identify outputs and do not enter the model's decision text. Multiple questions may share one state. The `model` value must match the alias (`lightdecision-1` by default) or the identifier returned by `/v1/models`.
-
-| Type | Criteria | Output |
-| --- | --- | --- |
-| `choice` | Map of candidate names to descriptions or `null` | Selected `choice`, per-candidate `probabilities`, and `confidence` |
-| `noul` | Optional descriptions under `false` and `true` | `noul`: probability of true |
-| `score` | Ordered array of rubric-level descriptions | `score`: expected zero-based level index, `probabilities`, `legend`, and `confidence` |
-
-For example, three score levels produce a score between 0 and 2. `confidence` summarizes the returned distribution; it is not a separate prediction.
-
-## Image inputs
+### Image inputs
 
 ```bash
 lightdecision infer \
@@ -196,7 +168,37 @@ References may occur in the state, instructions, or candidate descriptions. Repe
 
 Multipart HTTP requests put the JSON `request` part first. An asset can use `"part": "image_file"` in place of `data_base64`, followed by a file part named `image_file`. Each file part must be referenced exactly once by an asset.
 
-## HTTP service
+<a id="request-format"></a>
+
+## 📋 Request format
+
+```json
+{
+  "model": "lightdecision-1",
+  "state": "The situation to assess.",
+  "questions": {
+    "task_id": {
+      "type": "choice",
+      "instructions": "Choose the best candidate.",
+      "criteria": {"Candidate A": "Description A", "Candidate B": null}
+    }
+  }
+}
+```
+
+`state`, `instructions`, and candidate descriptions accept strings or structured JSON. Question IDs identify outputs and do not enter the model's decision text. Multiple questions may share one state. The `model` value must match the alias (`lightdecision-1` by default) or the identifier returned by `/v1/models`.
+
+| Type | Criteria | Output |
+| --- | --- | --- |
+| `choice` | Map of candidate names to descriptions or `null` | Selected `choice`, per-candidate `probabilities`, and `confidence` |
+| `noul` | Optional descriptions under `false` and `true` | `noul`: probability of true |
+| `score` | Ordered array of rubric-level descriptions | `score`: expected zero-based level index, `probabilities`, `legend`, and `confidence` |
+
+For example, three score levels produce a score between 0 and 2. `confidence` summarizes the returned distribution; it is not a separate prediction.
+
+<a id="http-service"></a>
+
+## 🌐 HTTP service
 
 ```bash
 export LIGHTDECISION_API_KEY='your-service-key'
@@ -220,7 +222,9 @@ Each process loads one model on the selected GPU and serializes inference reques
 
 Invalid model IDs, malformed questions, unused assets, or exceeded token budgets return validation errors.
 
-## Runtime controls
+<a id="runtime-controls"></a>
+
+## ⚙️ Runtime controls
 
 - `--branch-microbatch-size`: bounds the number of candidate branches executed together; default 8.
 - `--max-request-tokens`: bounds logical request tokens; default 65,536, also subject to the checkpoint's limits.
@@ -231,7 +235,7 @@ Invalid model IDs, malformed questions, unused assets, or exceeded token budgets
 
 Candidates are scored as a complete set. Their count is determined by the request and available memory; token limits are checked explicitly and inputs are never silently truncated. Reducing the branch microbatch size lowers branch activation memory while retaining every candidate. Image resolution and the complete option-set interaction also contribute to memory use.
 
-## Inference tests
+## 🧪 Inference tests
 
 ```bash
 python -m pip install -e ".[serve,test]"
@@ -240,10 +244,6 @@ pytest -q
 
 The tests exercise request parsing, image assets, probability outputs, checkpoint loading, prefix-cache isolation, and HTTP serving without downloading model weights.
 
-## Training Data
-
-The text-decision portion of the LightDecision-1 post-training data builds on [OpenJevData-140k](https://huggingface.co/datasets/shenjunhao/OpenJevData-140k), a public collection of 146,738 decision-making examples across 19 task categories with hard and soft labels.
-
-## License
+## 📄 License
 
 [MIT](LICENSE). Model weights and runtime dependencies retain their respective licenses.

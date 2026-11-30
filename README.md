@@ -5,6 +5,7 @@
 <p align="center"><strong>An Open-Vocabulary Probabilistic Multimodal Decision Model</strong></p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2611.37375"><img src="assets/paper.svg" alt="Paper" /></a>
   <a href="https://lightdecision.github.io/"><img src="assets/project-page.svg" alt="Project Page" /></a>
   <a href="https://huggingface.co/shenjunhao/lightdecision-1-4b"><img src="assets/model-4b.svg" alt="Hugging Face · 4B Weights" /></a>
   <a href="https://huggingface.co/shenjunhao/lightdecision-1-27b"><img src="assets/model-27b.svg" alt="Hugging Face · 27B Weights" /></a>

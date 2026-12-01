@@ -6,14 +6,11 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2611.37375"><img src="assets/paper.svg" alt="Paper" /></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2611.37375/leaderboard-badge-link?eval=51314"><img src="assets/mmdm-results.svg" alt="MMDM results" /></a>
   <a href="https://lightdecision.github.io/"><img src="assets/project-page.svg" alt="Project Page" /></a>
   <a href="https://huggingface.co/shenjunhao/lightdecision-1-4b"><img src="assets/model-4b.svg" alt="Hugging Face · 4B Weights" /></a>
   <a href="https://huggingface.co/shenjunhao/lightdecision-1-27b"><img src="assets/model-27b.svg" alt="Hugging Face · 27B Weights" /></a>
   <a href="#quick-start"><img src="assets/quick-start.svg" alt="Quick Start" /></a>
-</p>
-
-<p align="center">
-  <a href="https://paperswithcode.co/api/v1/papers/2611.37375/leaderboard-badge-link?eval=51314"><img src="https://paperswithcode.co/api/v1/papers/2611.37375/leaderboard-badge.svg?eval=51314&amp;live=1" height="28" alt="Papers with Code: MMDM results" /></a>
 </p>
 
 <p align="center">

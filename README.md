@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <a href="https://paperswithcode.co/api/v1/papers/2611.37375/leaderboard-badge-link?eval=51314"><img src="https://paperswithcode.co/api/v1/papers/2611.37375/leaderboard-badge.svg?eval=51314&amp;live=1" height="28" alt="Papers with Code: MMDM results" /></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#request-format">Request format</a> ·

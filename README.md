@@ -309,6 +309,8 @@ lightdecision infer --model /path/to/lightdecision-1-4b --request examples/decis
 | `--quant int8` | 4.59 GB | 5.15 GB | 1.99x | 24/24 top-1, mean JS 5e-5 |
 | `--quant w4a8` | 2.88 GB | 3.44 GB | 3.16x | 24/24 top-1, mean JS 1.4e-3 |
 
+![LightDecision ConvRot quantization overview](docs/assets/quantization-overview.png)
+
 For serving, use the published packed checkpoint
 [`ruwwww/lightdecision-1-4b-w4a8-convrot`](https://huggingface.co/ruwwww/lightdecision-1-4b-w4a8-convrot)
 (≈2.9 GB; loads at **2.88 GB with no bf16 transient** in ~9 s), or export your own:

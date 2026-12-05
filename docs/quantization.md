@@ -14,6 +14,8 @@ in [Environment](#environment).
 | `--quant int8` | **4.59 GB** | **5.15 GB** | **1.99x** | 24/24 labeled, 100% agreement, mean JS 5e-5 |
 | `--quant w4a8` | **2.88 GB** | **3.44 GB** | **3.16x** | 24/24 labeled, 100% agreement, mean JS 1.4e-3 |
 
+![LightDecision ConvRot quantization overview](assets/quantization-overview.png)
+
 Recommended default: **`--quant w4a8`** when VRAM is the constraint and the
 slightly larger numeric drift is acceptable; **`--quant int8`** when numerical
 fidelity must be near-lossless. Both keep bf16 activations/outputs and the FP32

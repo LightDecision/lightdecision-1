@@ -19,13 +19,16 @@ from .prefix import predict_shared_prefix, predict_one_prefix
 class DecisionEngine:
     def __init__(self, artifact, *, device="cuda:0", dtype="bfloat16", alias="lightdecision-1",
                  branch_microbatch_size=8, max_request_tokens=65536, execution_mode="auto",
-                 revision=None, cache_dir=None, local_files_only=False):
+                 revision=None, cache_dir=None, local_files_only=False,
+                 quant=None, quant_include_vision=True, quant_embedding=True):
         if execution_mode not in {"auto", "expanded", "shared_prefix"}:
             raise ValueError("execution_mode must be auto, expanded or shared_prefix")
         if branch_microbatch_size < 1:
             raise ValueError("branch_microbatch_size must be positive")
         if max_request_tokens < 1:
             raise ValueError("max_request_tokens must be positive")
+        if quant not in (None, "none", "int8", "w4a8"):
+            raise ValueError("quant must be none, int8 or w4a8")
         artifact = resolve_artifact(artifact, revision=revision, cache_dir=cache_dir, local_files_only=local_files_only)
         self.device = torch.device(device)
         self.model, self.tokenizer, self.config, calibration = load_decision_artifact(artifact, device=device, dtype=dtype)
@@ -38,6 +41,13 @@ class DecisionEngine:
         self.execution_mode = ("shared_prefix" if supports_prefix else "expanded") if execution_mode == "auto" else execution_mode
         self.auto_route = execution_mode == "auto" and supports_prefix and hasattr(self.model.adapter, "text_model")
         self.model.eval()
+        self.quantization = getattr(self.model, "lightdecision_quantization", None)
+        if quant not in (None, "none") and self.quantization is None:
+            from lightdecision.models.qwen35.quantize import quantize_backbone
+            self.quantization = quantize_backbone(
+                self.model, method=quant, include_vision=quant_include_vision,
+                quantize_embedding=quant_embedding, verbose=False,
+            )
         self.model.branch_microbatch_size = branch_microbatch_size
         self.temperature = float(calibration["temperature"])
         args = dict(self.config.serializer)

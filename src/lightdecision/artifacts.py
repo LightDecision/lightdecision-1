@@ -99,6 +99,9 @@ def load_decision_artifact(path, *, device="cpu", dtype="bfloat16", verify_hashe
     config = LightDecisionConfig.from_dict(read_json(find_config_path(path, manifest)))
     if (config.backend_id, config.adapter_api_version) != (manifest["backend_id"], manifest["adapter_api_version"]):
         raise ValueError("config/manifest backend mismatch")
+    if "quantization.json" in manifest["files"]:
+        from .quantize_artifact import load_quantized_artifact
+        return load_quantized_artifact(path, manifest, config, calibration, device=device, dtype=dtype)
     if config.kernel_backend == "fla":
         from lightdecision.models.qwen35.kernels import configure_upstream_fla
         configure_upstream_fla()

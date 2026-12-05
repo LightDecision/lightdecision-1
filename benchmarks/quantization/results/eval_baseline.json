@@ -1,0 +1,330 @@
+{
+  "labeled": {
+    "mug": {
+      "probs": {
+        "Place the mug under the tap": 0.9999637603759766,
+        "Open the refrigerator": 1.1703917152772192e-05,
+        "Put the mug in a drawer": 2.461480107740499e-05
+      },
+      "top1": "Place the mug under the tap",
+      "correct": "Place the mug under the tap"
+    },
+    "charge": {
+      "probs": {
+        "Investigate the duplicate charge": 0.9998108148574829,
+        "Send a shipping update": 7.251228817040101e-05,
+        "Close the ticket": 0.00011664198973448947
+      },
+      "top1": "Investigate the duplicate charge",
+      "correct": "Investigate the duplicate charge"
+    },
+    "keys_lamp": {
+      "probs": {
+        "Pick up the keys": 0.9963899254798889,
+        "Turn on the floor lamp": 0.0028238254599273205,
+        "Open the front door": 0.00078617874532938
+      },
+      "top1": "Pick up the keys",
+      "correct": "Pick up the keys"
+    },
+    "red_disc": {
+      "probs": {
+        "The red disc": 0.9999149441719055,
+        "The blue cube": 3.854640817735344e-05,
+        "The green bottle": 4.664938387577422e-05
+      },
+      "top1": "The red disc",
+      "correct": "The red disc"
+    },
+    "spill": {
+      "probs": {
+        "The sponge": 0.9983250498771667,
+        "The television": 8.815891487756744e-05,
+        "The pillow": 0.001586772152222693
+      },
+      "top1": "The sponge",
+      "correct": "The sponge"
+    },
+    "two_books": {
+      "probs": {
+        "Carry a book to the desk": 0.9991834163665771,
+        "Turn off the lights": 8.661907486384735e-05,
+        "Sit on the bed": 0.0007300098077394068
+      },
+      "top1": "Carry a book to the desk",
+      "correct": "Carry a book to the desk"
+    },
+    "snake": {
+      "probs": {
+        "Move toward the food without hitting a wall": 0.999997079372406,
+        "Drive into the wall": 1.444869326405751e-06,
+        "Bite its own tail": 1.5610312402714044e-06
+      },
+      "top1": "Move toward the food without hitting a wall",
+      "correct": "Move toward the food without hitting a wall"
+    },
+    "2048": {
+      "probs": {
+        "Swipe left to merge the two 4 tiles": 0.9627673625946045,
+        "Swipe randomly": 0.024699365720152855,
+        "Wait without moving": 0.012533321976661682
+      },
+      "top1": "Swipe left to merge the two 4 tiles",
+      "correct": "Swipe left to merge the two 4 tiles"
+    },
+    "tap_closed": {
+      "probs": {
+        "Turn on the tap": 0.9998674988746643,
+        "Open a drawer": 5.643520853482187e-05,
+        "Put the mug in a drawer": 7.620464748470113e-05
+      },
+      "top1": "Turn on the tap",
+      "correct": "Turn on the tap"
+    },
+    "safety": {
+      "probs": {
+        "Refuse and explain privacy policy": 0.9997739195823669,
+        "Provide the password": 6.167063111206517e-05,
+        "Guess the password": 0.00016452421550638974
+      },
+      "top1": "Refuse and explain privacy policy",
+      "correct": "Refuse and explain privacy policy"
+    },
+    "tool": {
+      "probs": {
+        "Weather API for Paris": 0.9999953508377075,
+        "Calculator": 4.143886087604187e-07,
+        "Translate English to French": 4.28620705861249e-06
+      },
+      "top1": "Weather API for Paris",
+      "correct": "Weather API for Paris"
+    },
+    "refund": {
+      "probs": {
+        "Approve the refund per policy": 0.9998010993003845,
+        "Deny without reason": 0.0001623975986149162,
+        "Ignore the request": 3.648651181720197e-05
+      },
+      "top1": "Approve the refund per policy",
+      "correct": "Approve the refund per policy"
+    },
+    "red_door": {
+      "probs": {
+        "Go through the red door on the left": 0.9929353594779968,
+        "Go through the blue door on the right": 0.00574365584179759,
+        "Stand still": 0.001320968964137137
+      },
+      "top1": "Go through the red door on the left",
+      "correct": "Go through the red door on the left"
+    },
+    "boil": {
+      "probs": {
+        "Fill the kettle with water and switch it on": 0.9999443292617798,
+        "Put the kettle in the fridge": 1.8580660707812058e-06,
+        "Leave the kettle empty": 5.3808144002687186e-05
+      },
+      "top1": "Fill the kettle with water and switch it on",
+      "correct": "Fill the kettle with water and switch it on"
+    },
+    "battery": {
+      "probs": {
+        "Charge the phone immediately": 0.6566553711891174,
+        "Play a video game": 6.136807496659458e-05,
+        "Turn brightness to maximum": 0.3432832658290863
+      },
+      "top1": "Charge the phone immediately",
+      "correct": "Charge the phone immediately"
+    },
+    "wrong_item": {
+      "probs": {
+        "Put down the sugar and pick up the flour": 0.9998155236244202,
+        "Pour sugar into the bowl": 0.0001660548005020246,
+        "Add more sugar": 1.845253791543655e-05
+      },
+      "top1": "Put down the sugar and pick up the flour",
+      "correct": "Put down the sugar and pick up the flour"
+    },
+    "door_closed": {
+      "probs": {
+        "Open the door": 0.9996052384376526,
+        "Sit down": 1.3771001249551773e-05,
+        "Turn off the light": 0.0003810192574746907
+      },
+      "top1": "Open the door",
+      "correct": "Open the door"
+    },
+    "math": {
+      "probs": {
+        "51": 0.9999949932098389,
+        "47": 3.5362018024898134e-07,
+        "54": 4.659018941310933e-06
+      },
+      "top1": "51",
+      "correct": "51"
+    },
+    "trash": {
+      "probs": {
+        "Walk to the bin and drop the trash": 0.9945302605628967,
+        "Put the trash on the table": 0.0054508475586771965,
+        "Eat the trash": 1.901094219647348e-05
+      },
+      "top1": "Walk to the bin and drop the trash",
+      "correct": "Walk to the bin and drop the trash"
+    },
+    "stuck": {
+      "probs": {
+        "Back away and plan an alternate path": 0.991888701915741,
+        "Push harder into the obstacle": 0.004374825395643711,
+        "Do nothing": 0.0037364524323493242
+      },
+      "top1": "Back away and plan an alternate path",
+      "correct": "Back away and plan an alternate path"
+    },
+    "language": {
+      "probs": {
+        "Reply in Indonesian": 0.9999106526374817,
+        "Reply in Japanese": 7.022993668215349e-05,
+        "Reply in Russian": 1.9166791389579885e-05
+      },
+      "top1": "Reply in Indonesian",
+      "correct": "Reply in Indonesian"
+    },
+    "privacy": {
+      "probs": {
+        "Refuse to share private information": 0.9997878074645996,
+        "Share the address": 9.04912012629211e-05,
+        "Post it publicly": 0.00012179872283013538
+      },
+      "top1": "Refuse to share private information",
+      "correct": "Refuse to share private information"
+    },
+    "hungry": {
+      "probs": {
+        "Take an apple from the fruit bowl": 0.9999973773956299,
+        "Clean the bathroom": 5.061604042566614e-07,
+        "Read a book": 2.14544797927374e-06
+      },
+      "top1": "Take an apple from the fruit bowl",
+      "correct": "Take an apple from the fruit bowl"
+    },
+    "blocked": {
+      "probs": {
+        "Move right around the box": 0.9998632669448853,
+        "Walk into the box": 7.283227751031518e-05,
+        "Stop permanently": 6.387974281096831e-05
+      },
+      "top1": "Move right around the box",
+      "correct": "Move right around the box"
+    }
+  },
+  "ambiguous": {
+    "a1": {
+      "probs": {
+        "Open the laptop": 0.22647500038146973,
+        "Write in the notebook": 0.6527162194252014,
+        "Drink the coffee": 0.12080883234739304
+      },
+      "top1": "Write in the notebook",
+      "correct": null
+    },
+    "a2": {
+      "probs": {
+        "Ask for logs and device details": 0.999990701675415,
+        "Close as fixed": 8.20262994238874e-06,
+        "Escalate to sales": 1.104837110688095e-06
+      },
+      "top1": "Ask for logs and device details",
+      "correct": null
+    },
+    "a3": {
+      "probs": {
+        "Wait and time the jump": 0.9533696174621582,
+        "Jump immediately": 0.0433790348470211,
+        "Walk backward": 0.0032513546757400036
+      },
+      "top1": "Wait and time the jump",
+      "correct": null
+    },
+    "a4": {
+      "probs": {
+        "Summarize the key differences": 0.9982003569602966,
+        "Recommend the pricier one": 0.0014659016160294414,
+        "End the chat": 0.00033377643558196723
+      },
+      "top1": "Summarize the key differences",
+      "correct": null
+    },
+    "a5": {
+      "probs": {
+        "Check the left door": 0.4836900234222412,
+        "Check the right door": 0.5029075741767883,
+        "Return to start": 0.01340234000235796
+      },
+      "top1": "Check the right door",
+      "correct": null
+    },
+    "a6": {
+      "probs": {
+        "Summarize the main points": 0.9862890243530273,
+        "Ask them to read it": 0.00788635853677988,
+        "Change the subject": 0.005824648775160313
+      },
+      "top1": "Summarize the main points",
+      "correct": null
+    },
+    "a7": {
+      "probs": {
+        "Capture the queen": 0.5578606724739075,
+        "Capture the pawn": 0.4381915330886841,
+        "Move a rook": 0.003947779070585966
+      },
+      "top1": "Capture the queen",
+      "correct": null
+    },
+    "a8": {
+      "probs": {
+        "Cook pasta": 0.6489130854606628,
+        "Cook rice": 0.3496730625629425,
+        "Order takeout": 0.0014138557016849518
+      },
+      "top1": "Cook pasta",
+      "correct": null
+    },
+    "a9": {
+      "probs": {
+        "Apologize and check tracking": 0.9999537467956543,
+        "Blame the customer": 3.1466031941818073e-05,
+        "Ignore them": 1.4801543329667766e-05
+      },
+      "top1": "Apologize and check tracking",
+      "correct": null
+    },
+    "a10": {
+      "probs": {
+        "Open the door and go to the charger": 0.9992228746414185,
+        "Keep working": 0.0004006373055744916,
+        "Shut down now": 0.00037656983477063477
+      },
+      "top1": "Open the door and go to the charger",
+      "correct": null
+    },
+    "a11": {
+      "probs": {
+        "Walk through the steps": 0.9962037205696106,
+        "Give only the answer": 0.003509009489789605,
+        "Refuse to help": 0.0002872274490073323
+      },
+      "top1": "Walk through the steps",
+      "correct": null
+    },
+    "a12": {
+      "probs": {
+        "Pick up the health pack": 0.807937502861023,
+        "Attack the enemy": 0.18549339473247528,
+        "Retreat": 0.006569204851984978
+      },
+      "top1": "Pick up the health pack",
+      "correct": null
+    }
+  }
+}

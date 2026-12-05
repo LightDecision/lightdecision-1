@@ -1,0 +1,142 @@
+{
+  "ex3": {
+    "median_ms": 58.56904748361558,
+    "mean_ms": 58.59632067149505,
+    "min_ms": 58.28402191400528,
+    "peak_alloc_gb": 9.18261504,
+    "peak_reserved_gb": 9.204400128,
+    "probabilities": {
+      "/action/probabilities/Place the mug under the tap": 0.9999609589576721,
+      "/action/probabilities/Open the refrigerator": 1.9935423551942222e-05,
+      "/action/probabilities/Put the mug in a drawer": 1.9224107745685615e-05,
+      "/action/confidence": 0.9999414384365082
+    },
+    "usage": {
+      "input_tokens": 126,
+      "output_tokens": 0,
+      "expanded_input_tokens": 202,
+      "executed_input_tokens": 213,
+      "reused_prefix_tokens": 0
+    },
+    "execution": "expanded"
+  },
+  "opt8": {
+    "median_ms": 91.32467047311366,
+    "mean_ms": 91.32695340085775,
+    "min_ms": 90.96613107249141,
+    "peak_alloc_gb": 9.205807104,
+    "peak_reserved_gb": 9.45815552,
+    "probabilities": {
+      "/action/probabilities/action_0": 0.1977614164352417,
+      "/action/probabilities/action_1": 0.14529217779636383,
+      "/action/probabilities/action_2": 0.143761545419693,
+      "/action/probabilities/action_3": 0.11981736868619919,
+      "/action/probabilities/action_4": 0.1069842055439949,
+      "/action/probabilities/action_5": 0.10197784006595612,
+      "/action/probabilities/action_6": 0.09918884187936783,
+      "/action/probabilities/action_7": 0.08521649986505508,
+      "/action/confidence": 0.08315590449741908
+    },
+    "usage": {
+      "input_tokens": 260,
+      "output_tokens": 0,
+      "expanded_input_tokens": 400,
+      "executed_input_tokens": 400,
+      "reused_prefix_tokens": 0
+    },
+    "execution": "expanded"
+  },
+  "opt32": {
+    "median_ms": 360.0232279859483,
+    "mean_ms": 360.06541380193084,
+    "min_ms": 358.8008190272376,
+    "peak_alloc_gb": 9.206985728,
+    "peak_reserved_gb": 9.45815552,
+    "probabilities": {
+      "/action/probabilities/action_0": 0.05151189863681793,
+      "/action/probabilities/action_1": 0.04827861860394478,
+      "/action/probabilities/action_2": 0.0496048666536808,
+      "/action/probabilities/action_3": 0.04005731642246246,
+      "/action/probabilities/action_4": 0.0381922610104084,
+      "/action/probabilities/action_5": 0.03537588566541672,
+      "/action/probabilities/action_6": 0.03346237540245056,
+      "/action/probabilities/action_7": 0.028327520936727524,
+      "/action/probabilities/action_8": 0.02537517249584198,
+      "/action/probabilities/action_9": 0.02648276649415493,
+      "/action/probabilities/action_10": 0.02639446221292019,
+      "/action/probabilities/action_11": 0.02667592279613018,
+      "/action/probabilities/action_12": 0.025588329881429672,
+      "/action/probabilities/action_13": 0.027256488800048828,
+      "/action/probabilities/action_14": 0.031431373208761215,
+      "/action/probabilities/action_15": 0.033007506281137466,
+      "/action/probabilities/action_16": 0.03427762910723686,
+      "/action/probabilities/action_17": 0.0298139825463295,
+      "/action/probabilities/action_18": 0.02681608498096466,
+      "/action/probabilities/action_19": 0.028484264388680458,
+      "/action/probabilities/action_20": 0.03419167920947075,
+      "/action/probabilities/action_21": 0.02920684590935707,
+      "/action/probabilities/action_22": 0.025605883449316025,
+      "/action/probabilities/action_23": 0.027943173423409462,
+      "/action/probabilities/action_24": 0.027783134952187538,
+      "/action/probabilities/action_25": 0.02804942987859249,
+      "/action/probabilities/action_26": 0.029098939150571823,
+      "/action/probabilities/action_27": 0.02676626294851303,
+      "/action/probabilities/action_28": 0.025323135778307915,
+      "/action/probabilities/action_29": 0.02612670511007309,
+      "/action/probabilities/action_30": 0.028736623004078865,
+      "/action/probabilities/action_31": 0.024753423407673836,
+      "/action/confidence": 0.020915508270263672
+    },
+    "usage": {
+      "input_tokens": 928,
+      "output_tokens": 0,
+      "expanded_input_tokens": 1548,
+      "executed_input_tokens": 1568,
+      "reused_prefix_tokens": 0
+    },
+    "execution": "expanded"
+  },
+  "long1200": {
+    "median_ms": 432.99228796968237,
+    "mean_ms": 432.90769128361717,
+    "min_ms": 432.1015679743141,
+    "peak_alloc_gb": 9.677167616,
+    "peak_reserved_gb": 9.812574208,
+    "probabilities": {
+      "/action/probabilities/pick": 0.24997134506702423,
+      "/action/probabilities/open": 0.20027990639209747,
+      "/action/probabilities/walk": 0.2558739483356476,
+      "/action/probabilities/wait": 0.2938748300075531,
+      "/action/confidence": 0.058499773343404136
+    },
+    "usage": {
+      "input_tokens": 1763,
+      "output_tokens": 0,
+      "expanded_input_tokens": 6764,
+      "executed_input_tokens": 1767,
+      "reused_prefix_tokens": 5001
+    },
+    "execution": "shared_prefix"
+  },
+  "vision": {
+    "median_ms": 136.27425249433145,
+    "mean_ms": 136.25955056631938,
+    "min_ms": 134.77839098777622,
+    "peak_alloc_gb": 9.284595712,
+    "peak_reserved_gb": 9.818865664,
+    "probabilities": {
+      "/obj/probabilities/a person": 0.9999844431877136,
+      "/obj/probabilities/a car": 1.049632737704087e-05,
+      "/obj/probabilities/a dog": 5.158145540917758e-06,
+      "/obj/confidence": 0.9999766647815704
+    },
+    "usage": {
+      "input_tokens": 120,
+      "output_tokens": 0,
+      "expanded_input_tokens": 294,
+      "executed_input_tokens": 120,
+      "reused_prefix_tokens": 174
+    },
+    "execution": "shared_prefix"
+  }
+}

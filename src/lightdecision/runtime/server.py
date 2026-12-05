@@ -36,7 +36,9 @@ def create_app(engine_factory, *, api_key=None, include_runtime_metrics=False, m
         engine = getattr(app.state, "engine", None)
         if engine is None:
             raise HTTPException(503, "model is loading")
-        return {"status": "ready", "model": engine.model_id}
+        quant = getattr(engine, "quantization", None)
+        return {"status": "ready", "model": engine.model_id,
+                "quantization": None if quant is None else quant["method"]}
 
     @app.get("/v1/models", dependencies=[Depends(authorize)])
     def models():
@@ -115,6 +117,10 @@ def main(argv=None):
                         help="include LightDecision timing and execution counters in HTTP responses")
     parser.add_argument("--execution-mode", choices=("auto", "shared_prefix", "expanded"), default="auto",
                         help="auto uses shared prefixes on supported backends; expanded is the reference path")
+    parser.add_argument("--quant", choices=("none", "int8", "w4a8"), default="none",
+                        help="ConvRot weight quantization to cut VRAM (requires comfy-kitchen)")
+    parser.add_argument("--no-quant-vision", action="store_true", help="keep the vision tower in bf16")
+    parser.add_argument("--no-quant-embedding", action="store_true", help="keep token embeddings in bf16")
     args = parser.parse_args(argv)
     import uvicorn
     from .engine import DecisionEngine
@@ -123,7 +129,9 @@ def main(argv=None):
                                             local_files_only=args.local_files_only, device=args.device, dtype=args.dtype,
                                             alias=args.alias, branch_microbatch_size=args.branch_microbatch_size,
                                             max_request_tokens=args.max_request_tokens,
-                                            execution_mode=args.execution_mode),
+                                            execution_mode=args.execution_mode,
+                                            quant=args.quant, quant_include_vision=not args.no_quant_vision,
+                                            quant_embedding=not args.no_quant_embedding),
                      api_key=os.environ.get("LIGHTDECISION_API_KEY") or None,
                      include_runtime_metrics=args.include_runtime_metrics, max_batch_size=args.max_batch_size)
     uvicorn.run(app, host=args.host, port=args.port, workers=1)

@@ -285,10 +285,51 @@ The HTTP batch limit defaults to **8 requests** and is configurable with `--max-
 - `--max-request-tokens`: bounds logical request tokens; default 65,536, also subject to the checkpoint's limits.
 - `--execution-mode`: `auto`, `shared_prefix`, or `expanded`.
 - `--include-runtime-metrics`: adds timing and execution counters to HTTP responses.
+- `--quant`: `none`, `int8`, or `w4a8` ConvRot weight quantization to cut VRAM (requires `comfy-kitchen`; see [low-VRAM quantization](#-low-vram-quantization)).
+- `--no-quant-vision` / `--no-quant-embedding`: keep the vision tower or token table in bf16 when quantizing.
 
 `auto` selects shared-prefix or expanded execution according to the backend and request. Shared-prefix execution reuses state/question computation and forks request-local caches for candidate continuations. Images referenced only in the prefix share their visual encoding; images in candidate descriptions use complete visual branches with one branch resident at a time.
 
 Candidates are scored as a complete set. Their count is determined by the request and available memory; token limits are checked explicitly and inputs are never silently truncated. Reducing the branch microbatch size lowers branch activation memory while retaining every candidate. Image resolution and the complete option-set interaction also contribute to memory use.
+
+## 🧊 Low-VRAM quantization
+
+Add `--quant` to run the Qwen3.5 backbone with [Comfy-Kitchen](https://github.com/comfyanonymous/ComfyUI)
+ConvRot weights (precompiled CUDA kernels, no Triton compile). This trades a
+little numerical drift for a large drop in memory:
+
+```bash
+lightdecision serve --model /path/to/lightdecision-1-4b --quant w4a8 --port 8091
+lightdecision infer --model /path/to/lightdecision-1-4b --request examples/decision.json --quant int8
+```
+
+| Config | Steady weights | Peak VRAM | vs bf16 | Decision parity vs bf16 |
+| --- | --- | --- | --- | --- |
+| bf16 | 9.12 GB | 9.68 GB | 1.00x | — |
+| `--quant int8` | 4.59 GB | 5.15 GB | 1.99x | 24/24 top-1, mean JS 5e-5 |
+| `--quant w4a8` | 2.88 GB | 3.44 GB | 3.16x | 24/24 top-1, mean JS 1.4e-3 |
+
+For serving, use the published packed checkpoint
+[`ruwwww/lightdecision-1-4b-w4a8-convrot`](https://huggingface.co/ruwwww/lightdecision-1-4b-w4a8-convrot)
+(≈2.9 GB; loads at **2.88 GB with no bf16 transient** in ~9 s), or export your own:
+
+```bash
+lightdecision quantize-artifact --model /path/to/lightdecision-1-4b \
+  --output /path/to/lightdecision-1-4b-w4a8 --method w4a8
+lightdecision serve --model /path/to/lightdecision-1-4b-w4a8 --port 8091
+```
+
+Quantization keeps bf16 activations, the Vision tower (optional), and the FP32
+decision head. On a 16 GB RTX 5060 Ti this cuts the 4B server from ~9.2 GB to
+~2.9 GB so it can co-reside with other work or serve longer contexts. Full
+method, kernel microbenchmarks, latency trade-offs, and the efficiency roadmap
+are in [`docs/quantization.md`](docs/quantization.md); reproduction scripts live
+in [`benchmarks/quantization/`](benchmarks/quantization).
+
+> VRAM is the first axis. Quantization is memory-first: long, compute-bound
+> prompts get faster (up to ~1.45x), while short/vision prompts can be slower
+> because each layer adds quantize/GEMM/dequant launches. The next efficiency
+> lever is continuous batching (the service currently serializes requests).
 
 ## 🧪 Inference tests
 

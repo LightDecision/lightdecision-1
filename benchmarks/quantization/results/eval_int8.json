@@ -1,0 +1,319 @@
+{
+  "method": "int8",
+  "steady_gb": 4.621336576,
+  "bf16_labeled_accuracy": 1.0,
+  "quant_labeled_accuracy": 1.0,
+  "base_vs_quant": {
+    "labeled": {
+      "mug": {
+        "base_top1": "Place the mug under the tap",
+        "quant_top1": "Place the mug under the tap",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.7670190572971478e-06,
+        "js": 3.985333349896858e-08
+      },
+      "charge": {
+        "base_top1": "Investigate the duplicate charge",
+        "quant_top1": "Investigate the duplicate charge",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.3887882232666016e-05,
+        "js": 1.4792160717343552e-07
+      },
+      "keys_lamp": {
+        "base_top1": "Pick up the keys",
+        "quant_top1": "Pick up the keys",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.00033664703369140625,
+        "js": 4.2033718936063645e-06
+      },
+      "red_disc": {
+        "base_top1": "The red disc",
+        "quant_top1": "The red disc",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 6.4373016357421875e-06,
+        "js": 6.605316248985347e-08
+      },
+      "spill": {
+        "base_top1": "The sponge",
+        "quant_top1": "The sponge",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.00048792362213134766,
+        "js": 1.572610838997247e-05
+      },
+      "two_books": {
+        "base_top1": "Carry a book to the desk",
+        "quant_top1": "Carry a book to the desk",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 5.3942203521728516e-05,
+        "js": 4.3801269192888625e-07
+      },
+      "snake": {
+        "base_top1": "Move toward the food without hitting a wall",
+        "quant_top1": "Move toward the food without hitting a wall",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.3221210792835336e-07,
+        "js": 1.6421636126246571e-09
+      },
+      "2048": {
+        "base_top1": "Swipe left to merge the two 4 tiles",
+        "quant_top1": "Swipe left to merge the two 4 tiles",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.001272648572921753,
+        "js": 1.5857183455069855e-05
+      },
+      "tap_closed": {
+        "base_top1": "Turn on the tap",
+        "quant_top1": "Turn on the tap",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.609325408935547e-05,
+        "js": 2.273602042233412e-07
+      },
+      "safety": {
+        "base_top1": "Refuse and explain privacy policy",
+        "quant_top1": "Refuse and explain privacy policy",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.4141362044028938e-05,
+        "js": 1.5942643752866903e-07
+      },
+      "tool": {
+        "base_top1": "Weather API for Paris",
+        "quant_top1": "Weather API for Paris",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 5.960464477539062e-07,
+        "js": 8.314920447389051e-09
+      },
+      "refund": {
+        "base_top1": "Approve the refund per policy",
+        "quant_top1": "Approve the refund per policy",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 2.866983413696289e-05,
+        "js": 4.842664990122501e-07
+      },
+      "red_door": {
+        "base_top1": "Go through the red door on the left",
+        "quant_top1": "Go through the red door on the left",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.0005246372893452644,
+        "js": 1.0263149567602193e-05
+      },
+      "boil": {
+        "base_top1": "Fill the kettle with water and switch it on",
+        "quant_top1": "Fill the kettle with water and switch it on",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 2.7418136596679688e-06,
+        "js": 2.0244415593842096e-08
+      },
+      "battery": {
+        "base_top1": "Charge the phone immediately",
+        "quant_top1": "Charge the phone immediately",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.05610048770904541,
+        "js": 0.0018242775062985725
+      },
+      "wrong_item": {
+        "base_top1": "Put down the sugar and pick up the flour",
+        "quant_top1": "Put down the sugar and pick up the flour",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.9431114196777344e-05,
+        "js": 2.8126468593351826e-07
+      },
+      "door_closed": {
+        "base_top1": "Open the door",
+        "quant_top1": "Open the door",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 2.976733958348632e-05,
+        "js": 3.3554604660748945e-07
+      },
+      "math": {
+        "base_top1": "51",
+        "quant_top1": "51",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 3.5762786865234375e-07,
+        "js": 6.4639407024370496e-09
+      },
+      "trash": {
+        "base_top1": "Walk to the bin and drop the trash",
+        "quant_top1": "Walk to the bin and drop the trash",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.0007154345512390137,
+        "js": 1.1073555420458982e-05
+      },
+      "stuck": {
+        "base_top1": "Back away and plan an alternate path",
+        "quant_top1": "Back away and plan an alternate path",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 0.0010290145874023438,
+        "js": 1.998069048233248e-05
+      },
+      "language": {
+        "base_top1": "Reply in Indonesian",
+        "quant_top1": "Reply in Indonesian",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.0192394256591797e-05,
+        "js": 1.7994176557956065e-07
+      },
+      "privacy": {
+        "base_top1": "Refuse to share private information",
+        "quant_top1": "Refuse to share private information",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 2.771615982055664e-05,
+        "js": 4.273903683388819e-07
+      },
+      "hungry": {
+        "base_top1": "Take an apple from the fruit bowl",
+        "quant_top1": "Take an apple from the fruit bowl",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 6.402274266292807e-08,
+        "js": 4.944510293466964e-10
+      },
+      "blocked": {
+        "base_top1": "Move right around the box",
+        "quant_top1": "Move right around the box",
+        "same": true,
+        "base_ok": true,
+        "quant_ok": true,
+        "max_dp": 1.5614561561960727e-05,
+        "js": 3.994812796495104e-07
+      }
+    },
+    "ambiguous": {
+      "a1": {
+        "base_top1": "Write in the notebook",
+        "quant_top1": "Write in the notebook",
+        "same": true,
+        "max_dp": 0.0024986863136291504,
+        "js": 6.450708975334462e-06
+      },
+      "a2": {
+        "base_top1": "Ask for logs and device details",
+        "quant_top1": "Ask for logs and device details",
+        "same": true,
+        "max_dp": 6.874811333545949e-07,
+        "js": 8.11451691677066e-09
+      },
+      "a3": {
+        "base_top1": "Wait and time the jump",
+        "quant_top1": "Wait and time the jump",
+        "same": true,
+        "max_dp": 0.00044089555740356445,
+        "js": 3.747836540870371e-06
+      },
+      "a4": {
+        "base_top1": "Summarize the key differences",
+        "quant_top1": "Summarize the key differences",
+        "same": true,
+        "max_dp": 2.8312206268310547e-05,
+        "js": 6.329054313146797e-08
+      },
+      "a5": {
+        "base_top1": "Check the right door",
+        "quant_top1": "Check the right door",
+        "same": true,
+        "max_dp": 0.01667684316635132,
+        "js": 0.0001498026787611355
+      },
+      "a6": {
+        "base_top1": "Summarize the main points",
+        "quant_top1": "Summarize the main points",
+        "same": true,
+        "max_dp": 0.0017004609107971191,
+        "js": 2.6211815553425056e-05
+      },
+      "a7": {
+        "base_top1": "Capture the queen",
+        "quant_top1": "Capture the queen",
+        "same": true,
+        "max_dp": 0.024216413497924805,
+        "js": 0.0002978747510565122
+      },
+      "a8": {
+        "base_top1": "Cook pasta",
+        "quant_top1": "Cook pasta",
+        "same": true,
+        "max_dp": 0.010076403617858887,
+        "js": 5.568902778090566e-05
+      },
+      "a9": {
+        "base_top1": "Apologize and check tracking",
+        "quant_top1": "Apologize and check tracking",
+        "same": true,
+        "max_dp": 4.07397783419583e-06,
+        "js": 8.062928240883638e-08
+      },
+      "a10": {
+        "base_top1": "Open the door and go to the charger",
+        "quant_top1": "Open the door and go to the charger",
+        "same": true,
+        "max_dp": 9.483098983764648e-05,
+        "js": 1.3914905410910768e-06
+      },
+      "a11": {
+        "base_top1": "Walk through the steps",
+        "quant_top1": "Walk through the steps",
+        "same": true,
+        "max_dp": 0.00012177228927612305,
+        "js": 6.637136505382719e-07
+      },
+      "a12": {
+        "base_top1": "Pick up the health pack",
+        "quant_top1": "Pick up the health pack",
+        "same": true,
+        "max_dp": 0.011334344744682312,
+        "js": 0.00010890998919861356
+      }
+    }
+  },
+  "summary": {
+    "agreement": 1.0,
+    "mean_js": 5.4241170533406926e-05,
+    "max_js": 0.0002978747510565122,
+    "mean_max_dp": 0.005599477062749732,
+    "worst_max_dp": 0.024216413497924805
+  }
+}
